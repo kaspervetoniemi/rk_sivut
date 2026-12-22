@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-base: #121212;
+  --color-panel: #1a1a1a;
+  --color-edge: #2a2a2a;
+  --color-heading: #f2f2f2;
+  --color-copy: #a3a3a3;
+  --color-field: #181818;
+  --color-field-edge: #333333;
+  --color-line: rgb(255 255 255 / .16);
+  --color-work: var(--color-heading);
+  --color-work-ink: #141414;
+  --color-work-copy: #5a5a5a;
+  --color-work-line: rgb(20 20 20 / .14);
+  --color-icon: #bdbdbd;
+  --color-footer: #0a0a0a;
+  --color-button-hover: #e5e5e5;
+  --color-hero-accent-start: #cfe8ff;
+  --color-hero-accent-end: #7fb6e8;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --content-width: 1200px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-space: clamp(64px, 7vw, 104px);
+  --nav-height: 80px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body { @apply bg-base text-copy font-sans leading-[1.6]; }
+  h1, h2, h3 { @apply font-display text-heading; }
+  section[id] { scroll-margin-top: var(--nav-height); }
+  #etusivu { scroll-margin-top: 0; }
+  button { @apply cursor-pointer rounded-lg text-xs font-medium tracking-[.08em] uppercase; }
+  dialog::backdrop { background: color-mix(in srgb, var(--color-base) 78%, transparent); }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  }
+}
