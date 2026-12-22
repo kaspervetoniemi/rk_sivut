@@ -85,8 +85,14 @@ export default function Home() {
       <Photo hero src={hero.image} alt={hero.alt} />
       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(18_18_18/.94),rgb(18_18_18/.78)_38%,transparent_77%)] min-[769px]:bg-[linear-gradient(to_top,rgb(8_8_8/.92),rgb(8_8_8/.59)_31%,transparent_70%)]" aria-hidden="true" />
       <div className="relative w-full px-(--gutter)">
-        <h1 id="hero-heading" className="max-w-5xl text-[clamp(2.4rem,10.5vw,3.3rem)] leading-[.95] font-semibold tracking-[-.02em] text-heading uppercase min-[769px]:text-[clamp(2.2rem,5.8vw,5.5rem)] min-[769px]:tracking-[.025em]">
-          {hero.titleStart} <span className="block w-fit bg-[linear-gradient(90deg,var(--color-hero-accent-start)_0%,var(--color-hero-accent-end)_100%)] bg-clip-text text-transparent forced-colors:bg-none forced-colors:text-[CanvasText]">{hero.titleAccent}</span>
+        <h1
+          id="hero-heading"
+          className="max-w-5xl text-[clamp(2.45rem,12.8vw,3.6rem)] leading-[1.06] font-medium tracking-[-.01em] text-heading uppercase min-[769px]:text-[clamp(3.2rem,5.8vw,5.5rem)] min-[769px]:tracking-[.025em]"
+        >
+          {hero.titleStart}{' '}
+          <span className="mt-[0.12em] block w-fit bg-[linear-gradient(90deg,var(--color-hero-accent-start)_0%,var(--color-hero-accent-end)_100%)] bg-clip-text font-normal tracking-[.025em] text-transparent min-[769px]:tracking-[.04em] forced-colors:bg-none forced-colors:text-[CanvasText]">
+            {hero.titleAccent}
+          </span>
         </h1>
         <p className="mt-4 max-w-2xl text-base text-heading sm:mt-5 sm:text-lg">{hero.text}</p>
       </div>
