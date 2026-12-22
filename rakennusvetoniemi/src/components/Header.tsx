@@ -5,9 +5,9 @@ import { services } from '../data/services'
 import { navigation } from '../data/site'
 import { button, Icon, LogoImage, textLink } from './ui'
 
-function Brand({ visible, onLight }: { visible: boolean; onLight: boolean }) {
-  return <Link to="/#etusivu" aria-label="Rakennus Vetoniemi Oy – Etusivu" aria-hidden={!visible} tabIndex={visible ? undefined : -1}
-    className={`inline-flex size-11 items-center justify-center font-display text-lg leading-none tracking-[-.07em] transition-[opacity,translate,color] duration-300 ${onLight ? 'text-work-ink focus-visible:outline-work-ink' : 'text-heading'} ${visible ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'}`}>
+function Brand({ onLight }: { onLight: boolean }) {
+  return <Link to="/#etusivu" aria-label="Rakennus Vetoniemi Oy – Etusivu"
+    className={`pointer-events-auto inline-flex size-11 shrink-0 items-center justify-center font-display text-lg leading-none tracking-[-.07em] transition-colors duration-300 ${onLight ? 'text-work-ink focus-visible:outline-work-ink' : 'text-heading'}`}>
     <LogoImage src="icon-on-light_3.svg" alt="" fallback="RV" className={`size-8 ${onLight ? '' : 'grayscale invert'}`} />
   </Link>
 }
@@ -17,16 +17,13 @@ export default function Header() {
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDialogElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
-  const [pastHero, setPastHero] = useState(false)
   const [onLight, setOnLight] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // Sivut merkitsevät osionsa: data-hero = logo piiloon, data-light = vaalea tausta.
+    // Sivut merkitsevät vaaleat osionsa data-light-attribuutilla.
   useEffect(() => {
     function updateHeader() {
-      const heroBounds = document.querySelector('[data-hero]')?.getBoundingClientRect()
       const headerCenter = (header.current?.offsetHeight ?? 80) / 2
-      setPastHero(!heroBounds || heroBounds.bottom <= 0)
       setOnLight(Array.from(document.querySelectorAll('[data-light]')).some(element => {
         const bounds = element.getBoundingClientRect()
         return bounds.top <= headerCenter && bounds.bottom > headerCenter
@@ -52,10 +49,10 @@ export default function Header() {
 
   return <>
     <header ref={header} className="@container pointer-events-none fixed inset-x-0 top-0 z-30 flex h-(--nav-height) items-center justify-between gap-3 px-(--gutter) max-[769px]:h-auto max-[769px]:pt-[calc(env(safe-area-inset-top)_+_20px)] max-[769px]:pr-[max(16px,env(safe-area-inset-right))] max-[769px]:pb-3 max-[769px]:pl-[max(16px,env(safe-area-inset-left))]">
-      <Brand visible={pastHero} onLight={onLight} />
+        <Brand onLight={onLight} />
       <div className="pointer-events-auto flex items-center gap-2">
         <a href={phoneHref} aria-label={`Soita numeroon ${companyContact.phone}`}
-          className={`grid size-11 shrink-0 place-items-center rounded-full border bg-white text-base transition-colors hover:bg-button-hover max-[769px]:border-white/25 max-[769px]:bg-base/85 max-[769px]:text-heading max-[769px]:backdrop-blur-md max-[769px]:hover:bg-panel @max-[250px]:hidden ${onLight ? 'border-work-line focus-visible:outline-work-ink' : 'border-transparent'}`}>
+          className={`grid size-11 shrink-0 place-items-center rounded-full border border-white/25 bg-base/85 text-heading backdrop-blur-md transition-colors hover:bg-panel @max-[250px]:hidden ${onLight ? 'focus-visible:outline-work-ink' : ''}`}>
           <Icon name="phone" />
         </a>
         <button ref={menuButton} type="button" aria-label="Avaa valikko" aria-haspopup="dialog" aria-controls="sivuvalikko" aria-expanded={menuOpen} onClick={() => { menu.current?.showModal(); setMenuOpen(true) }}
